@@ -3,6 +3,8 @@
 Shows the project's GitHub Pages site full screen, so https://smarter-than-the-alarm.streamlit.app
 looks and works exactly like https://s141411-svg.github.io/che2-tep-fault-diagnosis/
 """
+import time
+
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -21,4 +23,5 @@ iframe {display: block; width: 100vw !important; height: 100vh !important; borde
 </style>
 """, unsafe_allow_html=True)
 
-components.iframe(SITE, height=900, scrolling=True)
+# A fresh query string on every visit, so the browser never shows an old cached copy of the site
+components.iframe(f"{SITE}?v={int(time.time())}", height=900, scrolling=True)
