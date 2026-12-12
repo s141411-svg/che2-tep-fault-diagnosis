@@ -15,6 +15,8 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;line-height:1.15;
 p{margin:0;text-wrap:pretty}
 a{color:var(--xgb)}
 header.top{background:var(--head);color:#eef5f3;padding:32px max(4vw,16px) 26px}
+header.top .home{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;margin-bottom:16px;border-radius:999px;background:#12403a;border:1px solid #1f5a52;color:#eef5f3;text-decoration:none;font-weight:600;font-size:14px}
+header.top .home:hover{background:#185049}
 header.top .kick{color:#a9d6ce;font-size:14px;font-weight:500}
 header.top h1{font-size:clamp(28px,4vw,46px);margin:8px 0}
 header.top p{color:#d3e5e1;max-width:900px}
@@ -62,6 +64,7 @@ footer{padding:24px max(4vw,16px);color:var(--mute);font-size:13.5px;border-top:
 </head>
 <body>
 <header class="top">
+<a href="index.html" class="home">← Home</a>
 <div class="kick">CHE-2 · Machine Learning in Petroleum &amp; Chemical Engineering Symposium</div>
 <h1>Fault diagnosis on the Tennessee Eastman process</h1>
 <p>Alarm baseline vs XGBoost vs a neural network (MLP). Every number on this page is exported from the project's Colab notebook (random_state = 42) and measured on held-out test runs.</p>

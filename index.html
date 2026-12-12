@@ -3,45 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CHE-2 · Tennessee Eastman fault diagnosis</title>
+<title>CHE-2 · Smarter than the alarm</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0e3b36;color:#eef5f3;font:17px/1.55 Inter,system-ui,sans-serif;min-height:100vh;display:flex;align-items:center}
-main{max-width:1080px;margin:0 auto;padding:48px max(5vw,18px)}
-.kick{color:#a9d6ce;font-size:14px;font-weight:500}
-h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(36px,6vw,68px);line-height:1.02;margin:10px 0 14px}
-p.lead{color:#d3e5e1;max-width:760px;margin:0 0 28px}
-.stats{display:flex;flex-wrap:wrap;gap:28px;margin:0 0 34px}
-.stats div{min-width:150px}.stats b{display:block;font-family:'Space Grotesk';font-size:34px;color:#fff}.stats span{color:#a9d6ce;font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-a.card{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:14px;background:#f5f6f2;color:#15201d;text-decoration:none;border-top:5px solid var(--c);min-height:150px}
-a.card:hover{background:#fff;transform:translateY(-2px)}
-a.card:focus-visible{outline:3px solid #a9d6ce;outline-offset:3px}
-a.card strong{font-family:'Space Grotesk';font-size:22px}
-a.card span{color:#535b57;font-size:15px}
-footer{margin-top:34px;color:#a9d6ce;font-size:13.5px}
-footer a{color:#fff}
+body{margin:0;background:#0b2622;color:#eef5f3;font:17px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid #1d4a43;font-size:14px;color:#9fc9c2}
+.top b{color:#fff;font-family:'Space Grotesk',sans-serif;font-size:16px;letter-spacing:.3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding:56px 0 44px}
+.kick{display:inline-block;color:#7fe0cf;background:#12403a;border:1px solid #1f5a52;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;letter-spacing:.4px}
+h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(40px,5.4vw,72px);line-height:1;margin:18px 0 18px;letter-spacing:-1px;color:#fff}
+h1 span{color:#7fe0cf}
+.lead{color:#cfe2de;font-size:19px;max-width:560px;margin:0 0 28px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:600px}
+.stat{background:#10332e;border:1px solid #1d4a43;border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:'Space Grotesk';font-size:28px;color:#fff;line-height:1.1}
+.stat span{color:#9fc9c2;font-size:13px}
+.plant{background:#0f302b;border:1px solid #1d4a43;border-radius:22px;padding:18px;margin:0}
+.plant svg{display:block;width:100%;height:auto}
+.plant .cap{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#9fc9c2;padding:4px 6px 0}
+.flow{stroke-dasharray:8 10;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.blink{animation:blink 1.2s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.flow,.pulse,.blink{animation:none}}
+h2{font-family:'Space Grotesk',sans-serif;font-size:26px;margin:0 0 16px;color:#fff}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:20px}
+a.card{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:16px;background:#f5f6f2;color:#15201d;text-decoration:none;border-top:5px solid var(--c);min-height:168px;transition:transform .15s}
+a.card:hover{transform:translateY(-3px);background:#fff}
+a.card:focus-visible{outline:3px solid #7fe0cf;outline-offset:3px}
+a.card strong{font-family:'Space Grotesk';font-size:21px}
+a.card span{color:#535b57;font-size:14.5px}
+a.card em{margin-top:auto;font-style:normal;font-weight:600;font-size:14px;color:#0f766e}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 8px}
+.how div{border-left:3px solid #7fe0cf;padding:4px 0 4px 16px;color:#cfe2de;font-size:15px}
+.how b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
+footer{border-top:1px solid #1d4a43;margin-top:34px;padding:22px 0 30px;color:#9fc9c2;font-size:13.5px}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:36px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:1fr}}
+@media (max-width:520px){.cards,.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<main>
-<div class="kick">CHE-2 · Machine Learning in Petroleum &amp; Chemical Engineering Symposium</div>
-<h1>Smarter than the alarm</h1>
-<p class="lead">Machine-learning fault diagnosis on the Tennessee Eastman chemical process: a fixed-alarm baseline vs XGBoost vs a neural network (MLP), tested on simulation runs the models never saw.</p>
+<div class="wrap">
+<div class="top"><b>CHE-2 · Fault diagnosis</b><span>Machine Learning in Petroleum &amp; Chemical Engineering Symposium</span></div>
+
+<section class="hero">
+<div>
+<span class="kick">Tennessee Eastman process · 18 plant states</span>
+<h1>Smarter than <span>the alarm</span></h1>
+<p class="lead">A machine-learning system that watches all 52 sensors of a chemical plant and names the fault, even when the control loops keep the main temperatures inside their alarm limits.</p>
 <div class="stats">
-<div><b>0.685 → 0.973</b><span>macro-F1, alarms → MLP</span></div>
-<div><b>0.972</b><span>macro-F1, XGBoost (a statistical tie)</span></div>
-<div><b>1.5 h vs 2.8 h</b><span>mean time to first correct diagnosis</span></div>
+<div class="stat"><b>0.973</b><span>macro-F1, MLP</span></div>
+<div class="stat"><b>0.972</b><span>macro-F1, XGBoost</span></div>
+<div class="stat"><b>0.685</b><span>macro-F1, fixed alarms</span></div>
 </div>
+</div>
+
+<figure class="plant">
+<svg viewBox="0 0 640 400" role="img" aria-label="Schematic of the Tennessee Eastman plant with sensors. The reactor temperature alarm stays within limits while the machine-learning diagnosis names fault 4 at hour 2.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7fe0cf"/></marker></defs>
+<g fill="none" stroke="#3f6b64" stroke-width="5" stroke-linecap="round">
+<path d="M20 250 H92"/><path d="M127 150 V88 H232"/><path d="M290 88 H371 V176"/><path d="M412 202 H478 V170"/>
+<path d="M500 126 V100 H600 V40 H127 V150"/><path d="M371 228 V262 H452"/><path d="M508 330 H618"/>
+</g>
+<g fill="none" stroke="#7fe0cf" stroke-width="2.5" class="flow">
+<path d="M20 250 H92"/><path d="M127 150 V88 H232"/><path d="M290 88 H371 V176"/><path d="M508 330 H618" marker-end="url(#ar)"/>
+</g>
+<g fill="#5b7f79" stroke="#9fc9c2" stroke-width="1.5">
+<rect x="92" y="150" width="70" height="150" rx="34"/>
+<rect x="232" y="68" width="58" height="40" rx="12"/>
+<rect x="330" y="176" width="82" height="52" rx="26"/>
+<circle cx="500" cy="148" r="22"/>
+<rect x="452" y="236" width="56" height="124" rx="20"/>
+</g>
+<g font-family="Inter,sans-serif" font-size="13" fill="#cfe2de" text-anchor="middle">
+<text x="127" y="320">Reactor</text><text x="261" y="128">Condenser</text><text x="371" y="168">Separator</text><text x="566" y="152">Compressor</text><text x="480" y="378">Stripper</text>
+<text x="20" y="270" text-anchor="start" font-size="11" fill="#9fc9c2">Feeds</text><text x="590" y="320" font-size="11" fill="#9fc9c2">Product</text>
+</g>
+<g fill="#7fe0cf">
+<circle class="pulse" cx="84" cy="180" r="5"/><circle class="pulse" cx="84" cy="275" r="5" style="animation-delay:.6s"/>
+<circle class="pulse" cx="261" cy="58" r="5" style="animation-delay:.9s"/><circle class="pulse" cx="420" cy="214" r="5" style="animation-delay:.2s"/><circle class="pulse" cx="526" cy="170" r="5" style="animation-delay:.5s"/>
+<circle class="pulse" cx="444" cy="300" r="5" style="animation-delay:.8s"/><circle class="pulse" cx="516" cy="270" r="5" style="animation-delay:.4s"/>
+</g>
+<circle cx="170" cy="210" r="6" fill="#9fc9c2"/>
+<circle class="pulse" cx="170" cy="250" r="14" fill="none" stroke="#f0b429" stroke-width="2.5"/>
+<circle cx="170" cy="250" r="6" fill="#f0b429"/>
+<g font-family="Inter,sans-serif">
+<rect x="18" y="300" width="196" height="46" rx="10" fill="#132f2b" stroke="#2c5a53"/>
+<circle cx="36" cy="323" r="6" fill="#5b7f79"/>
+<text x="50" y="318" font-size="11" fill="#9fc9c2">Reactor temperature alarm</text>
+<text x="50" y="335" font-size="13" font-weight="600" fill="#cfe2de">Within limits</text>
+<line x1="170" y1="216" x2="170" y2="236" stroke="#9fc9c2" stroke-width="1" stroke-dasharray="2 3"/>
+</g>
+<g font-family="Inter,sans-serif">
+<rect x="210" y="262" width="216" height="88" rx="12" fill="#f5f6f2"/>
+<circle cx="228" cy="281" r="5" fill="#d6453a" class="blink"/>
+<text x="240" y="285" font-size="11" font-weight="600" fill="#535b57">ML DIAGNOSIS · HOUR 2</text>
+<text x="224" y="311" font-size="17" font-weight="700" fill="#15201d">Fault 4 detected</text>
+<text x="224" y="332" font-size="11.5" fill="#535b57">Reactor cooling water · 100% conf.</text>
+<line x1="210" y1="290" x2="184" y2="258" stroke="#f0b429" stroke-width="1.5" stroke-dasharray="3 3"/>
+</g>
+</svg>
+<figcaption class="cap"><span>Schematic of the Tennessee Eastman process (Downs &amp; Vogel, 1993)</span><span>Based on a held-out fault-4 test run</span></figcaption>
+</figure>
+</section>
+
+<h2>Explore the project</h2>
 <div class="cards">
-<a class="card" href="dashboard.html" style="--c:#0f766e"><strong>Dashboard</strong><span>Every result, organised by the five rubric sections: context, EDA, model building, evaluation and deployment.</span></a>
-<a class="card" href="game.html" style="--c:#e0a21a"><strong>Control Room game</strong><span>Watch a held-out test run hour by hour and race the models to name the fault.</span></a>
-<a class="card" href="https://github.com/s141411-svg/che2-tep-fault-diagnosis/blob/main/notebook/CHE2_TEP_XGBoost_vs_MLP.ipynb" target="_blank" rel="noopener" style="--c:#6d4fc2"><strong>Colab notebook</strong><span>The fully reproducible project code, with the Gradio app in Part 8. Opens on GitHub.</span></a>
-<a class="card" href="media/CHE2_Project_Video_XGBoost_vs_MLP.mp4" style="--c:#8a918c"><strong>2-minute video</strong><span>The project story in two minutes, with on-screen narration.</span></a>
+<a class="card" href="dashboard.html" style="--c:#0f766e"><strong>Dashboard</strong><span>Every result, organised by the five rubric sections.</span><em>Open dashboard →</em></a>
+<a class="card" href="game.html" style="--c:#e0a21a"><strong>Control Room game</strong><span>Replay a held-out test run hour by hour and race the models.</span><em>Play →</em></a>
+<a class="card" href="media/CHE2_Project_Video_XGBoost_vs_MLP.mp4" style="--c:#8a918c"><strong>2-minute video</strong><span>The whole project story, narrated, with captions.</span><em>Watch →</em></a>
+<a class="card" href="https://github.com/s141411-svg/che2-tep-fault-diagnosis/blob/main/notebook/CHE2_TEP_XGBoost_vs_MLP.ipynb" target="_blank" rel="noopener" style="--c:#6d4fc2"><strong>Notebook</strong><span>The fully reproducible code, with the Gradio app in Part 8.</span><em>View on GitHub ↗</em></a>
 </div>
-<footer>[TEAM MEMBER NAMES] · Supervisor: [SUPERVISOR NAME] · Data: Rieth et al. (2017), <a href="https://doi.org/10.7910/DVN/6C3JR1">doi:10.7910/DVN/6C3JR1</a></footer>
-</main>
+
+<div class="how">
+<div><b>1 · Read every sensor</b>52 signals, summarised per hour into 372 features.</div>
+<div><b>2 · Learn the fault signatures</b>XGBoost and a neural network, trained on 1,440 runs.</div>
+<div><b>3 · Name the fault early</b>First correct diagnosis after 1.5 h on average, vs 2.8 h for alarms.</div>
+</div>
+
+<footer>[TEAM MEMBER NAMES] · Supervisor: [SUPERVISOR NAME] · Data: Rieth et al. (2017), <a href="https://doi.org/10.7910/DVN/6C3JR1">doi:10.7910/DVN/6C3JR1</a> · All numbers from the project notebook (random_state = 42).</footer>
+</div>
 </body>
 </html>
