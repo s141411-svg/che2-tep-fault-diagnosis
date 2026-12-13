@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CHE-2 · TEP fault diagnosis dashboard</title>
+<title>Dashboard · Smarter Than the Alarm: Early Fault Diagnosis in a Chemical Plant</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -20,6 +20,7 @@ header.top .home:hover{background:#185049}
 header.top .kick{color:#a9d6ce;font-size:14px;font-weight:500}
 header.top h1{font-size:clamp(28px,4vw,46px);margin:8px 0}
 header.top p{color:#d3e5e1;max-width:900px}
+header.top p.sub{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(18px,2vw,24px);font-weight:600;color:#7fe0cf;margin:-2px 0 10px}
 nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:0 max(4vw,16px)}
 nav a{padding:14px 14px;white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;border-bottom:3px solid transparent}
 nav a:hover{border-color:var(--xgb)}
@@ -66,7 +67,8 @@ footer{padding:24px max(4vw,16px);color:var(--mute);font-size:13.5px;border-top:
 <header class="top">
 <a href="index.html" class="home">← Home</a>
 <div class="kick">CHE-2 · Machine Learning in Petroleum &amp; Chemical Engineering Symposium</div>
-<h1>Fault diagnosis on the Tennessee Eastman process</h1>
+<h1>Smarter Than the Alarm</h1>
+<p class="sub">Early Fault Diagnosis in a Chemical Plant · Results dashboard</p>
 <p>Alarm baseline vs XGBoost vs a neural network (MLP). Every number on this page is exported from the project's Colab notebook (random_state = 42) and measured on held-out test runs.</p>
 </header>
 <nav aria-label="Sections">
