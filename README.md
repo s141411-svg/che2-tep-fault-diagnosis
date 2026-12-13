@@ -1,6 +1,8 @@
-# CHE-2 · Fault diagnosis on the Tennessee Eastman process
+# Smarter Than the Alarm: Early Fault Diagnosis in a Chemical Plant
 
-**Smarter than the alarm:** a fixed-alarm baseline vs XGBoost vs a neural network (MLP) for diagnosing 17 process faults in the Tennessee Eastman chemical plant. All models are tested on simulation runs they never saw.
+CHE-2 · Machine-learning fault diagnosis on the Tennessee Eastman process.
+
+A fixed-alarm baseline vs XGBoost vs a neural network (MLP) for diagnosing 17 process faults in the Tennessee Eastman chemical plant. All models are tested on simulation runs they never saw.
 
 Machine Learning in Petroleum & Chemical Engineering Symposium · Group 6 · Supervised by Prof. Farouk S. Mjalli & Dr. Aliriza Kazimi
 
