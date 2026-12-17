@@ -35,7 +35,7 @@ h1 span{color:#7fe0cf}
 @keyframes blink{to{visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.flow,.pulse,.blink{animation:none}}
 h2{font-family:'Space Grotesk',sans-serif;font-size:26px;margin:0 0 16px;color:#fff}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding-bottom:20px}
 a.card{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:16px;background:#f5f6f2;color:#15201d;text-decoration:none;border-top:5px solid var(--c);min-height:168px;transition:transform .15s}
 a.card:hover{transform:translateY(-3px);background:#fff}
 a.card:focus-visible{outline:3px solid #7fe0cf;outline-offset:3px}
@@ -46,6 +46,7 @@ a.card em{margin-top:auto;font-style:normal;font-weight:600;font-size:14px;color
 .how div{border-left:3px solid #7fe0cf;padding:4px 0 4px 16px;color:#cfe2de;font-size:15px}
 .how b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
 footer{border-top:1px solid #1d4a43;margin-top:34px;padding:22px 0 30px;color:#9fc9c2;font-size:13.5px}
+@media (max-width:1150px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:36px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:1fr}}
 @media (max-width:520px){.cards,.stats{grid-template-columns:1fr}}
 </style>
@@ -121,6 +122,7 @@ footer{border-top:1px solid #1d4a43;margin-top:34px;padding:22px 0 30px;color:#9
 <div class="cards">
 <a class="card" href="dashboard.html" style="--c:#0f766e"><strong>Dashboard</strong><span>Every result, organised by the five rubric sections.</span><em>Open dashboard →</em></a>
 <a class="card" href="game.html" style="--c:#e0a21a"><strong>Control Room game</strong><span>Replay a held-out test run hour by hour and race the models.</span><em>Play →</em></a>
+<a class="card" href="whatif.html" style="--c:#d6453a"><strong>What if?</strong><span>Move the plant variables yourself and see which fault the model diagnoses.</span><em>Try it →</em></a>
 <a class="card" href="media/CHE2_Project_Video_XGBoost_vs_MLP.mp4" style="--c:#8a918c"><strong>2-minute video</strong><span>The whole project story, narrated, with captions.</span><em>Watch →</em></a>
 <a class="card" href="https://github.com/s141411-svg/che2-tep-fault-diagnosis/blob/main/notebook/CHE2_TEP_XGBoost_vs_MLP.ipynb" target="_blank" rel="noopener" style="--c:#6d4fc2"><strong>Notebook</strong><span>The fully reproducible code, with the Gradio app in Part 8.</span><em>View on GitHub ↗</em></a>
 </div>
