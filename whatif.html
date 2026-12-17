@@ -7,52 +7,74 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f6f2;--ink:#15201d;--mute:#535b57;--line:#dde2dc;--head:#0e3b36;--xgb:#0f766e;--mlp:#6d4fc2;--base:#7d847f;--amb:#b7791f;--ok:#2f9e6e;--bad:#d6453a}
+:root{--bg:#f5f6f2;--ink:#15201d;--mute:#535b57;--line:#dde2dc;--head:#0e3b36;--teal:#0f766e;--mlp:#6d4fc2;--base:#7d847f;--amb:#b7791f;--ok:#2f9e6e;--bad:#d6453a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
 h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;line-height:1.15}
-header{background:var(--head);color:#eef5f3;padding:26px max(4vw,16px) 24px}
+header{background:var(--head);color:#eef5f3;padding:24px max(4vw,16px) 26px}
 .home{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#12403a;border:1px solid #1f5a52;color:#eef5f3;text-decoration:none;font-weight:600;font-size:14px;margin-bottom:14px}
 .home:hover{background:#185049}
 header .k{color:#a9d6ce;font-size:14px;font-weight:500}
-header h1{font-size:clamp(28px,4vw,44px);margin:6px 0}
-header .sub{font-family:'Space Grotesk',sans-serif;font-weight:600;color:#7fe0cf;font-size:clamp(17px,2vw,22px);margin:0 0 8px}
-header p{color:#d3e5e1;max-width:900px;margin:0}
-main{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 50px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:900px){main{grid-template-columns:1fr}}
+header h1{font-size:clamp(30px,4vw,46px);margin:6px 0 4px}
+header .sub{font-family:'Space Grotesk',sans-serif;font-weight:600;color:#7fe0cf;font-size:clamp(17px,2vw,22px);margin:0 0 10px}
+header p{color:#d3e5e1;max-width:860px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1240px;margin:18px auto 0;padding:0}
+.steps div{background:#12403a;border:1px solid #1f5a52;border-radius:12px;padding:12px 14px;color:#d3e5e1;font-size:14px}
+.steps b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
+.steps i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#7fe0cf;color:#0e3b36;font-weight:700;margin-right:6px;font-size:13px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+main{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+@media(max-width:940px){main{grid-template-columns:1fr}}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
-.card h2{font-size:21px;color:var(--head)}
+.card h2{font-size:20px;color:var(--head);display:flex;align-items:center;gap:8px}
+.card h2 i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--head);color:#fff;font-size:14px;flex:none}
 .mute{color:var(--mute)}.small{font-size:13.5px}
-label{font-weight:600;font-size:14px}
 select,button{font:inherit;min-height:42px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-button{cursor:pointer}button.primary{background:var(--xgb);color:#fff;border-color:var(--xgb);font-weight:600}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+button{cursor:pointer}button:hover{border-color:#b9c2bb}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.truth{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.truth div{border-radius:10px;background:#f3f6f4;padding:8px 10px;font-size:13px}
+.truth b{display:block;font-size:14px}
+@media(max-width:520px){.truth{grid-template-columns:1fr}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
 .seg button{border:0;border-radius:0;min-height:40px}
 .seg button[aria-pressed=true]{background:var(--head);color:#fff}
-.sl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 64px 34px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #eef1ee}
-.sl .n{font-size:14px;font-weight:600}.sl .n small{display:block;font-weight:400;color:var(--mute);font-size:12px}
-.sl input{width:100%;accent-color:var(--xgb)}
-.sl output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
-.sl output.on{color:var(--amb)}
-.sl button{min-height:32px;padding:0 6px;font-size:13px}
-.verdict{border-radius:14px;padding:16px 18px;color:#fff;background:var(--mlp)}
-.verdict .k{font-size:13px;opacity:.85;font-weight:600;letter-spacing:.4px}
-.verdict .v{font-family:'Space Grotesk';font-size:30px;font-weight:700;line-height:1.1;margin:4px 0}
-.verdict .d{opacity:.9;font-size:14px}
-.alarm{border-radius:14px;padding:14px 18px;background:#f0f2ee;border:1px solid var(--line)}
-.alarm .v{font-family:'Space Grotesk';font-size:22px;font-weight:700}
-.bars{display:flex;flex-direction:column;gap:6px}
-.bar{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:13.5px}
-.bar .t{height:12px;background:#eceeea;border-radius:6px;overflow:hidden}.bar .f{height:100%;background:var(--mlp)}
+.sl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,0.9fr) 132px 30px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #eef1ee}
+.sl.focus{background:#f6f3fd;border-radius:8px;padding:7px 6px}
+.sl .n{font-size:14px;font-weight:600;cursor:pointer}.sl .n small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.sl input{width:100%;accent-color:var(--mlp)}
+.sl output{font-variant-numeric:tabular-nums;font-size:13px;text-align:right;line-height:1.25}
+.sl output b{display:block;font-size:14px}
+.sl output.on b{color:var(--amb)}
+.sl button{min-height:30px;padding:0 4px;font-size:12px}
+.presets button{font-size:14px}
+.results{display:flex;flex-direction:column;gap:14px}
+.story{background:var(--head);color:#eef5f3;border-radius:14px;padding:16px 18px;font-size:16px}
+.story b{color:#7fe0cf}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.vs{grid-template-columns:1fr}}
+.sys{border-radius:14px;padding:14px 16px;border:2px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:4px}
+.sys .k{font-size:12.5px;font-weight:700;letter-spacing:.5px;color:var(--mute)}
+.sys .v{font-family:'Space Grotesk';font-size:24px;font-weight:700;line-height:1.15}
+.sys .d{font-size:13.5px;color:var(--mute)}
+.sys.ml{border-color:var(--mlp)}.sys.ml .v{color:var(--mlp)}
+.sys .tag{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;margin-top:4px}
+.tag.ok{background:#dcf3e6;color:#17663f}.tag.no{background:#fbe0dd;color:#a8271d}.tag.na{background:#eceeea;color:#535b57}
+.before{font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:6px;margin-top:4px}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:13.5px}
+.bar .t{height:12px;background:#eceeea;border-radius:6px;overflow:hidden}.bar .f{height:100%;background:var(--mlp);transition:width .25s}
 .bar b{text-align:right;font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:12.5px;padding:3px 10px;border-radius:999px;background:#fbefd2;color:#7a4d00;font-weight:600}
 .chip.lo{background:#dfe9f7;color:#1d4f91}
-canvas{width:100%;height:210px;display:block}
+canvas{width:100%;height:240px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:var(--c);border-top:var(--b,0)}
 .badge{font-size:12.5px;padding:3px 10px;border-radius:999px;font-weight:600;background:#dcf3e6;color:#17663f;align-self:flex-start}
 .badge.warn{background:#fbe0dd;color:#a8271d}
-.note{background:#f3f6f4;border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--mute)}
+.note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:14px;color:var(--mute)}
+.note b{color:var(--ink)}
 footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 30px;color:var(--mute);font-size:13px}
 </style>
 </head>
@@ -61,46 +83,79 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 30px;color:var(--m
 <a class="home" href="index.html">← Home</a>
 <div class="k">Smarter Than the Alarm · Group G2</div>
 <h1>What if?</h1>
-<p class="sub">Change the plant, watch the diagnosis</p>
-<p>Start from a real one-hour window of a held-out test run, push any process variable up or down, and see what our trained neural network and the classic alarms would say. Everything runs in your browser with the exact model from the notebook.</p>
+<p class="sub">Change the plant yourself and see which fault would be diagnosed</p>
+<p>You act as the plant operator. Take one real hour of the Tennessee Eastman plant, push any process variable, and compare what the classic alarms and our trained neural network would report.</p>
+<div class="steps">
+<div><b><i>1</i>Pick a real hour</b>A normal hour, or an hour that already has a fault, from runs the model never trained on.</div>
+<div><b><i>2</i>Change the variables</b>Move a slider: a sudden step, a slow drift or an oscillation.</div>
+<div><b><i>3</i>Read the diagnosis</b>See whether the alarms notice it and which fault the model names.</div>
+</div>
 </header>
 
 <main>
-<section class="card" aria-labelledby="h-in">
-<h2 id="h-in">1 · Choose a starting hour and change the variables</h2>
-<div class="row"><label for="scen">Starting window</label><select id="scen" style="flex:1"></select></div>
-<div class="row"><span class="small mute" style="font-weight:600">How the change happens</span>
-<div class="seg" role="group" aria-label="Change type">
-<button type="button" data-mode="step" aria-pressed="true">Step</button>
+<section class="card" aria-labelledby="h1s">
+<h2 id="h1s"><i>1</i>Pick a real hour of plant data</h2>
+<select id="scen" aria-label="Starting hour"></select>
+<div class="truth" id="truth"></div>
+
+<h2 style="margin-top:6px"><i>2</i>Change the process variables</h2>
+<div class="row"><span class="small" style="font-weight:600">Type of change</span>
+<div class="seg" role="group" aria-label="Type of change">
+<button type="button" data-mode="step" aria-pressed="true">Sudden step</button>
 <button type="button" data-mode="drift" aria-pressed="false">Slow drift</button>
 <button type="button" data-mode="osc" aria-pressed="false">Oscillation</button>
 </div></div>
-<p class="small mute" style="margin:0">Slider unit: σ = standard deviation of the variable in normal operation. Step shifts the whole hour; drift ramps from 0 to the value; oscillation adds a wave of that amplitude.</p>
-<div id="sliders"></div>
-<div class="row"><select id="addvar" aria-label="Add another variable" style="flex:1"></select><button type="button" id="addbtn">Add variable</button><button type="button" id="reset">Reset all</button></div>
-<div class="row"><span class="small mute" style="font-weight:600">Try:</span>
-<button type="button" class="try" data-p='{"xmv_10":10}'>Open the reactor cooling valve</button>
-<button type="button" class="try" data-p='{"xmeas_9":6}'>Hot reactor</button>
-<button type="button" class="try" data-p='{"xmeas_19":-8,"xmeas_18":-4}'>Less stripper steam</button>
+<p class="small mute" id="modehelp" style="margin:0"></p>
+<div class="row presets"><span class="small" style="font-weight:600">Quick ideas:</span>
+<button type="button" class="try" data-p='{"xmeas_21":6,"xmv_10":6}'>Warmer reactor cooling water</button>
+<button type="button" class="try" data-p='{"xmeas_9":5}'>Hotter reactor</button>
+<button type="button" class="try" data-p='{"xmeas_19":-6}'>Less stripper steam</button>
+<button type="button" class="try" data-p='{"xmeas_7":5}'>Higher reactor pressure</button>
 </div>
+<div id="sliders"></div>
+<div class="row"><select id="addvar" aria-label="Add another variable" style="flex:1"></select><button type="button" id="addbtn">+ Add variable</button><button type="button" id="reset">Reset</button></div>
+<p class="small mute" style="margin:0">Each slider moves the variable by a number of <b>σ</b>, its normal hour-to-hour spread (1σ = small, 5σ+ = large). The number on the right shows the real value for the hour, before → after.</p>
 </section>
 
-<section style="display:flex;flex-direction:column;gap:14px" aria-labelledby="h-out">
-<h2 id="h-out" class="card" style="padding:14px 20px;font-size:21px;color:var(--head)">2 · What the systems say</h2>
-<div class="verdict" aria-live="polite"><div class="k">NEURAL NETWORK (MLP) · TRAINED MODEL</div><div class="v" id="v-mlp">…</div><div class="d" id="d-mlp"></div></div>
-<div class="card"><h3 style="font-size:16px">Top probabilities</h3><div class="bars" id="bars"></div></div>
-<div class="alarm" aria-live="polite"><div class="small mute" style="font-weight:600">CLASSIC ALARM BASELINE</div><div class="v" id="v-base">…</div><div class="small mute" id="d-base" style="margin:4px 0 8px"></div><div class="chips" id="chips"></div></div>
-<div class="card"><h3 style="font-size:16px">The hour you built (changed variables, in σ from normal)</h3><canvas id="cv" width="560" height="210" role="img" aria-label="Changed variables over the hour"></canvas><span class="badge" id="check">checking model…</span></div>
-<div class="note">This is a teaching tool: the model was trained on the 17 Tennessee Eastman faults, so it always answers with the closest pattern it knows. Changes the plant could never produce on its own can still be named as a fault — that is exactly why engineers check the result.</div>
+<section class="results" aria-labelledby="h3s">
+<div class="card" style="gap:14px">
+<h2 id="h3s"><i>3</i>What would each system report?</h2>
+<div class="story" id="story" aria-live="polite">…</div>
+<div class="vs">
+<div class="sys" id="sys-base"><span class="k">CLASSIC ALARMS (BASELINE)</span><span class="v" id="v-base">…</span><span class="d" id="d-base"></span><span class="tag na" id="t-base"></span><div class="before" id="b-base"></div></div>
+<div class="sys ml" id="sys-ml"><span class="k">MACHINE LEARNING (MLP MODEL)</span><span class="v" id="v-mlp">…</span><span class="d" id="d-mlp"></span><span class="tag na" id="t-mlp"></span><div class="before" id="b-mlp"></div></div>
+</div>
+<div class="chips" id="chips" aria-label="Active alarms"></div>
+</div>
+
+<div class="card">
+<h3 style="font-size:17px">How sure is the model? Top 3 answers</h3>
+<div class="bars" id="bars"></div>
+</div>
+
+<div class="card">
+<h3 style="font-size:17px" id="ctitle">The hour you built</h3>
+<canvas id="cv" width="620" height="240" role="img" aria-label="Selected variable over the hour, before and after your change, with alarm limits"></canvas>
+<div class="legend"><span style="--c:#7d847f">Real hour (before, dashed)</span><span style="--c:#6d4fc2">After your change</span><span style="--c:#d6453a">Alarm limits for the hourly average</span></div>
+<p class="small mute" style="margin:0">Click a variable name on the left to plot it. The alarm fires only when the <b>hourly average</b> leaves the red band or the variable oscillates strongly.</p>
+<span class="badge" id="check">checking the model…</span>
+</div>
+
+<div class="note"><b>Why this matters.</b> Many faults start small. Alarms ring only after a single variable crosses its limit, while the model reads all 52 variables together and can name the fault while every reading still looks normal. <b>Keep in mind:</b> the model only knows the 17 faults in the data, so it always answers with the closest pattern it has learned. An unusual change can still be given a fault name, which is why engineers confirm the diagnosis before acting.</div>
 </section>
 </main>
-<footer>Model and windows exported by Cell 7.8 of the project notebook (data: Rieth et al. 2017, doi:10.7910/DVN/6C3JR1). Features follow Cell 5.0: 52 variables × 7 statistics + 8 physics features × 4 statistics.</footer>
+<footer>Model and real test hours exported by Cell 7.8 of the project notebook; the page repeats the notebook's own calculation (Cell 5.0 features, Cell 6.0 MLP pipeline and alarm baseline) in your browser. Data: Rieth et al. (2017), doi:10.7910/DVN/6C3JR1. Units: Downs &amp; Vogel (1993).</footer>
 
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let M=null, mode='step', shifts={}, shown=[];
-const DEFAULT=['xmv_10','xmeas_9','xmeas_21','xmv_11','xmeas_19','xmeas_18','xmeas_7','xmeas_1'];
+let M=null, mode='step', shifts={}, shown=[], focusVar='xmeas_9', before=null;
+const DEFAULT=['xmeas_9','xmeas_21','xmv_10','xmeas_7','xmeas_8','xmeas_19','xmeas_18','xmeas_1'];
+const UNIT=v=>{const i=+v.split('_')[1];if(v.startsWith('xmv'))return '%';
+  return {1:'kscmh',2:'kg/h',3:'kg/h',4:'kscmh',5:'kscmh',6:'kscmh',7:'kPa',8:'%',9:'°C',10:'kscmh',11:'°C',12:'%',13:'kPa',14:'m³/h',15:'%',16:'kPa',17:'m³/h',18:'°C',19:'kg/h',20:'kW',21:'°C',22:'°C'}[i]||'mol %'};
+const HELP={step:'Sudden step: the whole hour is shifted, like a valve that jumps or a feed that changes at once.',
+  drift:'Slow drift: the change grows from zero to the slider value over the hour, like fouling or a slowly sticking valve.',
+  osc:'Oscillation: the variable swings up and down (period 15 min) with the slider value as its size, like a badly tuned control loop.'};
 
 function stats(s,edge){const n=s.length;let m=0;for(const x of s)m+=x;m/=n;let v=0;for(const x of s)v+=(x-m)*(x-m);
   const tm=(n-1)/2;let num=0,den=0;for(let i=0;i<n;i++){num+=s[i]*(i-tm);den+=(i-tm)*(i-tm)}
@@ -112,17 +167,14 @@ const PHYS={dT_reactor_cw:c=>c.xmeas_9-c.xmeas_21, Q_reactor_proxy:c=>c.xmv_10*(
   steam_per_product:c=>sdiv(c.xmeas_19,c.xmeas_17), dP_reactor_sep:c=>c.xmeas_7-c.xmeas_13,
   work_per_recycle:c=>sdiv(c.xmeas_20,c.xmeas_5), A_to_AC_feed:c=>sdiv(c.xmeas_1,c.xmeas_4)};
 
-function features(raw){ // raw: [20][52]
-  const V=M.vars,n=raw.length,f={};
+function features(raw){const V=M.vars,f={};
   V.forEach((v,j)=>{const st=stats(raw.map(r=>r[j]),M.edge);for(const k in st)f[v+'__'+k]=st[k]});
   for(const name in PHYS){const s=raw.map(r=>{const c={};V.forEach((v,j)=>c[v]=r[j]);return PHYS[name](c)});
     const st=stats(s,M.edge);for(const k of M.phys_stats)f[name+'__'+k]=st[k]}
-  return M.features.map(k=>f[k]);
-}
-function mlp(x){const P=M.mlp;let h=x.map((v,i)=>{if(!isFinite(v))v=P.impute[i];let z=(v-P.center[i])/P.scale[i];return Math.max(-P.clip,Math.min(P.clip,z))});
-  P.coefs.forEach((W,L)=>{const b=P.intercepts[L],o=new Array(b.length).fill(0);
+  return M.features.map(k=>f[k])}
+function mlp(x){const P=M.mlp;let h=x.map((v,i)=>{if(!isFinite(v))v=P.impute[i];const z=(v-P.center[i])/P.scale[i];return Math.max(-P.clip,Math.min(P.clip,z))});
+  P.coefs.forEach((W,L)=>{const b=P.intercepts[L],o=b.slice();
     for(let i=0;i<h.length;i++){const hi=h[i];if(hi===0)continue;const Wi=W[i];for(let j=0;j<o.length;j++)o[j]+=hi*Wi[j]}
-    for(let j=0;j<o.length;j++)o[j]+=b[j];
     h=L<P.coefs.length-1?o.map(v=>P.activation==='relu'?Math.max(0,v):Math.tanh(v)):o});
   const mx=Math.max(...h),e=h.map(v=>Math.exp(v-mx)),s=e.reduce((a,b)=>a+b,0);
   const out=new Array(M.classes.length).fill(0);P.seen.forEach((ci,k)=>out[ci]=e[k]/s);return out}
@@ -130,65 +182,100 @@ function baseline(x){const B=M.baseline,A=[],fired=[];
   M.vars.forEach(v=>{const m=x[M.features.indexOf(v+'__mean')],sd=x[M.features.indexOf(v+'__std')],[lo,hi,so]=B.lim[v];
     const a=m>hi?1:(m<lo?-1:0),b=sd>so?1:0;A.push(a,b);if(a)fired.push([v,a>0?'HIGH':'LOW']);if(b)fired.push([v,'OSCILLATING'])});
   const out=new Array(M.classes.length).fill(0);
-  if(A.reduce((s,a)=>s+a,0)===0){ // same rule as AlarmBaseline.predict_proba (A.sum == 0)
-    out[M.classes.indexOf(0)]=1;return {p:out,fired}}
+  if(A.reduce((s,a)=>s+a,0)===0){out[M.classes.indexOf(0)]=1;return {p:out,fired}} // same rule as AlarmBaseline.predict_proba (A.sum == 0)
   const d=B.proto.map(pr=>pr.reduce((s,p,i)=>s+(A[i]-p)**2,0)),dm=Math.min(...d),e=d.map(v=>Math.exp(-3*(v-dm))),s=e.reduce((a,b)=>a+b,0);
   B.classes.forEach((ci,k)=>out[ci]=e[k]/s);return {p:out,fired}}
+function diagnose(raw){const x=features(raw),p=mlp(x),b=baseline(x);
+  const mi=p.indexOf(Math.max(...p)),bi=b.p.indexOf(Math.max(...b.p));
+  return {p,top:M.classes[mi],conf:p[mi],b,btop:M.classes[bi],silent:!b.fired.length}}
 
+const alarmText=R=>R.silent?'No alarm':(R.btop===0?'Alarms, but read as normal':label(R.btop));
 const label=c=>c===0?'Normal operation':'Fault '+c;
 const desc=c=>c===0?'No fault, plant in steady state':String(M.fault_desc[c]).split(' (')[0];
-function modified(){const sc=M.scenarios[+$('scen').value],raw=sc.raw.map(r=>r.slice()),n=raw.length;
+const full=c=>c===0?'Normal operation':`Fault ${c} (${desc(c)})`;
+const fmt=v=>{const a=Math.abs(v);return a>=1000?v.toFixed(0):a>=100?v.toFixed(1):a>=10?v.toFixed(2):v.toFixed(3)};
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+
+function build(){const sc=M.scenarios[+$('scen').value],raw=sc.raw.map(r=>r.slice()),n=raw.length;
   for(const v in shifts){const k=shifts[v];if(!k)continue;const j=M.vars.indexOf(v),s=M.sigma[j];
-    for(let i=0;i<n;i++){const add=mode==='step'?k*s:mode==='drift'?k*s*i/(n-1):k*s*Math.sin(2*Math.PI*i/5);raw[i][j]+=add}}
-  return {raw,orig:sc.raw}}
+    for(let i=0;i<n;i++)raw[i][j]+=mode==='step'?k*s:mode==='drift'?k*s*i/(n-1):k*s*Math.sin(2*Math.PI*i/5)}
+  return {sc,raw}}
+
+function setTag(el,txt,cls){el.textContent=txt;el.className='tag '+cls}
 function update(){
-  const {raw,orig}=modified(),x=features(raw),p=mlp(x),b=baseline(x);
-  const order=p.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);const top=M.classes[order[0][1]];
-  $('v-mlp').textContent=label(top)+' · '+Math.round(order[0][0]*100)+'%';$('d-mlp').textContent=desc(top);
-  $('bars').innerHTML=order.slice(0,3).map(([v,i])=>`<div class="bar"><span>${esc(label(M.classes[i]))}<span class="mute"> · ${esc(desc(M.classes[i]))}</span></span><div class="t"><div class="f" style="width:${(v*100).toFixed(1)}%"></div></div><b>${Math.round(v*100)}%</b></div>`).join('');
-  const bt=M.classes[b.p.indexOf(Math.max(...b.p))];
-  $('v-base').textContent=b.fired.length?label(bt):'No alarm';
-  $('d-base').textContent=!b.fired.length?'Every variable is inside its alarm limits, so the alarm system reports normal operation.'
-    :bt===0?`${b.fired.length} alarm(s) active, but the alarm rule table still reads this as normal operation.`
-    :`${b.fired.length} alarm(s) active; the closest known alarm pattern is ${label(bt)}.`;
-  $('chips').innerHTML=b.fired.slice(0,12).map(([v,t])=>`<span class="chip ${t==='LOW'?'lo':''}">${esc(M.var_desc[v])}: ${t}</span>`).join('')+(b.fired.length>12?`<span class="chip">+${b.fired.length-12} more</span>`:'');
-  draw(raw,orig);
+  const {sc,raw}=build(),R=diagnose(raw),truth=sc.cls,changed=Object.values(shifts).some(k=>k);
+  // model panel
+  $('v-mlp').textContent=label(R.top);$('d-mlp').textContent=`${desc(R.top)} · ${Math.round(R.conf*100)}% sure`;
+  // alarm panel
+  $('v-base').textContent=alarmText(R);
+  $('d-base').textContent=R.silent?'Every variable is inside its limits.':`${R.b.fired.length} alarm(s) active.`+(R.btop?` Closest alarm pattern: ${desc(R.btop)}.`:'');
+  $('chips').innerHTML=R.b.fired.slice(0,10).map(([v,t])=>`<span class="chip ${t==='LOW'?'lo':''}">${esc(M.var_desc[v])}: ${t}</span>`).join('')+(R.b.fired.length>10?`<span class="chip">+${R.b.fired.length-10} more</span>`:'');
+  // correctness tags only for the untouched real hour
+  if(!changed){const bt=R.silent?0:R.btop;
+    setTag($('t-mlp'),R.top===truth?'✓ matches the real state':'✗ differs from the real state',R.top===truth?'ok':'no');
+    setTag($('t-base'),bt===truth?'✓ matches the real state':'✗ differs from the real state',bt===truth?'ok':'no');}
+  else{setTag($('t-mlp'),'your scenario: no true answer','na');setTag($('t-base'),'your scenario: no true answer','na')}
+  $('b-mlp').textContent=changed?`Before your change: ${label(before.top)}`:'';
+  $('b-base').textContent=changed?`Before your change: ${alarmText(before)}`:'';
+  // story
+  let s;
+  if(!changed){s=`This is a real hour where the plant was in <b>${esc(full(truth))}</b>. The model says <b>${esc(label(R.top))}</b>`+
+      ` and the alarms ${R.silent?'are <b>silent</b>':'report <b>'+esc(R.btop===0?'normal operation':label(R.btop))+'</b>'}. Now move a slider to change the plant.`}
+  else{const mv=R.top!==before.top?`moved the model's diagnosis from <b>${esc(label(before.top))}</b> to <b>${esc(full(R.top))}</b>`:`kept the model's diagnosis at <b>${esc(full(R.top))}</b>`;
+    const al=R.silent?'the alarms stayed <b>silent</b>':`<b>${R.b.fired.length} alarm(s)</b> fired`;
+    s=`Your change ${mv}, while ${al}.`+(R.silent&&R.top!==0?' <b>The model saw a fault that the alarms missed.</b>':'')}
+  $('story').innerHTML=s;
+  // bars
+  const order=R.p.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);
+  $('bars').innerHTML=order.slice(0,3).map(([v,i])=>`<div class="bar"><span><b style="text-align:left">${esc(label(M.classes[i]))}</b> <span class="mute">· ${esc(desc(M.classes[i]))}</span></span><div class="t"><div class="f" style="width:${(v*100).toFixed(1)}%"></div></div><b>${Math.round(v*100)}%</b></div>`).join('');
+  // slider read-outs
+  document.querySelectorAll('.sl').forEach(el=>{const v=el.dataset.v,j=M.vars.indexOf(v),k=shifts[v]||0;
+    const b0=mean(sc.raw.map(r=>r[j])),b1=mean(raw.map(r=>r[j])),o=el.querySelector('output');
+    o.className=k?'on':'';o.innerHTML=`<b>${k>0?'+':''}${k}σ</b>${fmt(b0)}${k?' → '+fmt(b1):''} ${esc(UNIT(v))}`;el.classList.toggle('focus',v===focusVar)});
+  draw(sc.raw,raw);
 }
-function draw(raw,orig){const c=$('cv'),g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);
-  const vs=Object.keys(shifts).filter(v=>shifts[v]);const n=raw.length,y0=H/2;
-  const pts=vs.map(v=>{const j=M.vars.indexOf(v);return raw.map((r,i)=>(r[j]-orig[i][j])/M.sigma[j])});
-  let mx=3;pts.forEach(p=>p.forEach(v=>mx=Math.max(mx,Math.abs(v)+1)));
-  const Y=v=>y0-v/mx*(H/2-14),X=i=>40+i/(n-1)*(W-56);
-  g.fillStyle='rgba(15,118,110,.08)';g.fillRect(40,Y(3),W-56,Y(-3)-Y(3));
-  g.strokeStyle='#cfd5d0';g.beginPath();g.moveTo(40,y0);g.lineTo(W-16,y0);g.stroke();
-  g.fillStyle='#535b57';g.font='11px Inter';g.fillText('+3σ',8,Y(3)+4);g.fillText('−3σ',8,Y(-3)+4);g.fillText('0',24,y0+4);
-  const col=['#6d4fc2','#0f766e','#b7791f','#d6453a','#1d4f91','#2f9e6e'];
-  pts.forEach((p,k)=>{g.strokeStyle=col[k%6];g.lineWidth=2.5;g.beginPath();p.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));g.stroke();
-    g.fillStyle=col[k%6];g.fillText(M.var_desc[vs[k]].slice(0,30),X(n-1)-170,Y(p[n-1])-6)});
-  if(!pts.length){g.fillStyle='#535b57';g.font='13px Inter';g.fillText('Move a slider to see the change you are making.',60,y0-20)}
+function draw(orig,raw){const c=$('cv'),g=c.getContext('2d'),W=c.width,H=c.height,n=raw.length,j=M.vars.indexOf(focusVar);
+  $('ctitle').textContent=`${M.var_desc[focusVar]} (${UNIT(focusVar)}) during the hour`;
+  const a=orig.map(r=>r[j]),b=raw.map(r=>r[j]),[lo,hi]=M.baseline.lim[focusVar];
+  let mn=Math.min(...a,...b,lo),mx=Math.max(...a,...b,hi);const pad=(mx-mn)*.12||1;mn-=pad;mx+=pad;
+  const L=58,Rr=14,T=12,B=26,X=i=>L+i/(n-1)*(W-L-Rr),Y=v=>T+(mx-v)/(mx-mn)*(H-T-B);
+  g.clearRect(0,0,W,H);g.font='11px Inter';
+  g.fillStyle='rgba(47,158,110,.08)';g.fillRect(L,Y(hi),W-L-Rr,Y(lo)-Y(hi));
+  g.setLineDash([6,4]);g.strokeStyle='#d6453a';g.lineWidth=1.5;[lo,hi].forEach(v=>{g.beginPath();g.moveTo(L,Y(v));g.lineTo(W-Rr,Y(v));g.stroke()});g.setLineDash([]);
+  g.fillStyle='#535b57';for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;g.fillText(fmt(v),4,Y(v)+4)}
+  [0,5,10,15,19].forEach(i=>{const t=`${(i+1)*3} min`;g.fillText(t,Math.min(X(i)-14,W-Rr-g.measureText(t).width),H-8)});
+  const line=(s,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();s.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));g.stroke()};
+  line(b,'#6d4fc2',2.8);g.setLineDash([5,4]);line(a,'#7d847f',1.8);g.setLineDash([]);
+  const mb=mean(b);g.setLineDash([2,3]);g.strokeStyle='#6d4fc2';g.lineWidth=1;g.beginPath();g.moveTo(L,Y(mb));g.lineTo(W-Rr,Y(mb));g.stroke();g.setLineDash([]);
+  g.font='600 11px Inter';const tw=g.measureText('hour average').width;g.fillStyle='rgba(255,255,255,.9)';g.fillRect(L+4,Y(mb)-16,tw+6,14);g.fillStyle='#6d4fc2';g.fillText('hour average',L+7,Y(mb)-5);
 }
 function slidersUI(){
-  $('sliders').innerHTML=shown.map(v=>{const k=shifts[v]||0;return `<div class="sl"><span class="n">${esc(M.var_desc[v])}<small>${esc(v)}</small></span>
-    <input type="range" min="-10" max="10" step="0.5" value="${k}" data-v="${esc(v)}" aria-label="${esc(M.var_desc[v])} shift in sigma">
-    <output class="${k?'on':''}">${k>0?'+':''}${k}σ</output><button type="button" data-z="${esc(v)}" aria-label="Reset ${esc(M.var_desc[v])}">0</button></div>`}).join('');
-  $('sliders').querySelectorAll('input').forEach(el=>el.oninput=()=>{const v=el.dataset.v,k=+el.value;shifts[v]=k;const o=el.nextElementSibling;o.textContent=(k>0?'+':'')+k+'σ';o.className=k?'on':'';update()});
-  $('sliders').querySelectorAll('button[data-z]').forEach(b=>b.onclick=()=>{shifts[b.dataset.z]=0;slidersUI();update()});
+  $('sliders').innerHTML=shown.map(v=>{const k=shifts[v]||0;return `<div class="sl" data-v="${esc(v)}"><span class="n" role="button" tabindex="0" title="Plot this variable">${esc(M.var_desc[v])}<small>${esc(v)} · ${esc(UNIT(v))}</small></span>
+    <input type="range" min="-10" max="10" step="0.5" value="${k}" aria-label="${esc(M.var_desc[v])} change in sigma"><output></output>
+    <button type="button" aria-label="Reset ${esc(M.var_desc[v])}">↺</button></div>`}).join('');
+  document.querySelectorAll('.sl').forEach(el=>{const v=el.dataset.v;
+    el.querySelector('input').oninput=e=>{shifts[v]=+e.target.value;focusVar=v;update()};
+    el.querySelector('button').onclick=()=>{shifts[v]=0;slidersUI();update()};
+    const n=el.querySelector('.n');n.onclick=()=>{focusVar=v;update()};n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();focusVar=v;update()}}});
   $('addvar').innerHTML=M.vars.filter(v=>!shown.includes(v)).map(v=>`<option value="${esc(v)}">${esc(M.var_desc[v])} (${esc(v)})</option>`).join('');
 }
 function selfCheck(){let worst=0,agree=0;M.scenarios.forEach((s,k)=>{const p=mlp(features(s.raw)),q=M.check.mlp[k];
   worst=Math.max(worst,...p.map((v,i)=>Math.abs(v-q[i])));if(p.indexOf(Math.max(...p))===q.indexOf(Math.max(...q)))agree++});
-  const ok=agree===M.scenarios.length&&worst<0.02;$('check').textContent=ok?`Model verified against the notebook on ${agree} real test windows`:`Check: ${agree}/${M.scenarios.length} windows agree (max diff ${worst.toFixed(3)})`;
+  const ok=agree===M.scenarios.length&&worst<0.02;
+  $('check').textContent=ok?`✓ Same answers as the notebook on all ${agree} real test hours`:`Check: ${agree}/${M.scenarios.length} hours agree with the notebook (max difference ${worst.toFixed(3)})`;
   if(!ok)$('check').classList.add('warn')}
+function newScenario(){before=diagnose(M.scenarios[+$('scen').value].raw);const sc=M.scenarios[+$('scen').value];
+  $('truth').innerHTML=`<div>Real state<b>${esc(label(sc.cls))}</b>${esc(desc(sc.cls))}</div><div>Model says<b>${esc(label(before.top))}</b>${Math.round(before.conf*100)}% sure</div><div>Alarms say<b>${esc(alarmText(before))}</b>${before.silent?'all readings within limits':before.b.fired.length+' alarm(s)'}</div>`;update()}
 
-fetch('data/whatif.json').then(r=>r.json()).then(d=>{M=d;
-  $('scen').innerHTML=M.scenarios.map((s,i)=>`<option value="${i}">${esc(s.label)} — real test hour</option>`).join('');
-  shown=DEFAULT.filter(v=>M.vars.includes(v));slidersUI();selfCheck();update();
-}).catch(()=>{$('v-mlp').textContent='Model file not found';$('d-mlp').textContent='data/whatif.json is exported by Cell 7.8 of the notebook.'});
-$('scen').onchange=update;
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));update()});
-$('addbtn').onclick=()=>{const v=$('addvar').value;if(v&&!shown.includes(v)){shown.push(v);slidersUI()}};
+fetch('data/whatif.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{M=d;
+  $('scen').innerHTML=M.scenarios.map((s,i)=>`<option value="${i}">${esc(s.label)} — real hour from test run ${esc(String(s.run).split('_R').pop())}</option>`).join('');
+  shown=DEFAULT.filter(v=>M.vars.includes(v));$('modehelp').textContent=HELP[mode];slidersUI();selfCheck();newScenario();
+}).catch(()=>{$('story').textContent='The model file (data/whatif.json) is not uploaded yet. It is created by Cell 7.8 of the notebook.'});
+$('scen').onchange=()=>{shifts={};slidersUI();newScenario()};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$('modehelp').textContent=HELP[mode];document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(M)update()});
+$('addbtn').onclick=()=>{const v=$('addvar').value;if(v&&!shown.includes(v)){shown.push(v);focusVar=v;slidersUI();update()}};
 $('reset').onclick=()=>{shifts={};slidersUI();update()};
-document.querySelectorAll('.try').forEach(b=>b.onclick=()=>{shifts=JSON.parse(b.dataset.p);for(const v in shifts)if(!shown.includes(v))shown.push(v);slidersUI();update()});
+document.querySelectorAll('.try').forEach(b=>b.onclick=()=>{if(!M)return;shifts=JSON.parse(b.dataset.p);for(const v in shifts)if(!shown.includes(v))shown.push(v);focusVar=Object.keys(shifts)[0];slidersUI();update()});
 </script>
 </body>
 </html>
