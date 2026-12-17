@@ -106,12 +106,13 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 30px;color:var(--m
 <button type="button" data-mode="osc" aria-pressed="false">Oscillation</button>
 </div></div>
 <p class="small mute" id="modehelp" style="margin:0"></p>
-<div class="row presets"><span class="small" style="font-weight:600">Quick ideas:</span>
-<button type="button" class="try" data-p='{"xmeas_21":6,"xmv_10":6}'>Warmer reactor cooling water</button>
-<button type="button" class="try" data-p='{"xmeas_9":5}'>Hotter reactor</button>
-<button type="button" class="try" data-p='{"xmeas_19":-6}'>Less stripper steam</button>
-<button type="button" class="try" data-p='{"xmeas_7":5}'>Higher reactor pressure</button>
-</div>
+<div class="presets" style="display:flex;flex-direction:column;gap:6px"><span class="small" style="font-weight:600">Try these on the normal hour:</span>
+<div class="row">
+<button type="button" class="try" data-m="step" data-p='{"xmv_10":8}'>Reactor cooling valve jumps open</button>
+<button type="button" class="try" data-m="osc" data-p='{"xmv_10":8}'>Same valve swings up and down</button>
+<button type="button" class="try" data-m="step" data-p='{"xmv_11":5}'>Condenser cooling valve jumps open</button>
+<button type="button" class="try" data-m="step" data-p='{"xmeas_18":4}'>Stripper runs a little hotter</button>
+</div></div>
 <div id="sliders"></div>
 <div class="row"><select id="addvar" aria-label="Add another variable" style="flex:1"></select><button type="button" id="addbtn">+ Add variable</button><button type="button" id="reset">Reset</button></div>
 <p class="small mute" style="margin:0">Each slider moves the variable by a number of <b>σ</b>, its normal hour-to-hour spread (1σ = small, 5σ+ = large). The number on the right shows the real value for the hour, before → after.</p>
@@ -150,7 +151,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 30px;color:var(--m
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let M=null, mode='step', shifts={}, shown=[], focusVar='xmeas_9', before=null;
-const DEFAULT=['xmeas_9','xmeas_21','xmv_10','xmeas_7','xmeas_8','xmeas_19','xmeas_18','xmeas_1'];
+const DEFAULT=['xmeas_9','xmeas_21','xmv_10','xmv_11','xmeas_18','xmeas_19','xmeas_7','xmeas_1'];
 const UNIT=v=>{const i=+v.split('_')[1];if(v.startsWith('xmv'))return '%';
   return {1:'kscmh',2:'kg/h',3:'kg/h',4:'kscmh',5:'kscmh',6:'kscmh',7:'kPa',8:'%',9:'°C',10:'kscmh',11:'°C',12:'%',13:'kPa',14:'m³/h',15:'%',16:'kPa',17:'m³/h',18:'°C',19:'kg/h',20:'kW',21:'°C',22:'°C'}[i]||'mol %'};
 const HELP={step:'Sudden step: the whole hour is shifted, like a valve that jumps or a feed that changes at once.',
@@ -268,14 +269,17 @@ function newScenario(){before=diagnose(M.scenarios[+$('scen').value].raw);const 
   $('truth').innerHTML=`<div>Real state<b>${esc(label(sc.cls))}</b>${esc(desc(sc.cls))}</div><div>Model says<b>${esc(label(before.top))}</b>${Math.round(before.conf*100)}% sure</div><div>Alarms say<b>${esc(alarmText(before))}</b>${before.silent?'all readings within limits':before.b.fired.length+' alarm(s)'}</div>`;update()}
 
 fetch('data/whatif.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{M=d;
-  $('scen').innerHTML=M.scenarios.map((s,i)=>`<option value="${i}">${esc(s.label)} — real hour from test run ${esc(String(s.run).split('_R').pop())}</option>`).join('');
+  $('scen').innerHTML=M.scenarios.map((s,i)=>`<option value="${i}">${esc(s.label)} — test run ${esc(String(s.run).split('_R').pop())}, hour ${s.hour||''}</option>`).join('');
   shown=DEFAULT.filter(v=>M.vars.includes(v));$('modehelp').textContent=HELP[mode];slidersUI();selfCheck();newScenario();
 }).catch(()=>{$('story').textContent='The model file (data/whatif.json) is not uploaded yet. It is created by Cell 7.8 of the notebook.'});
 $('scen').onchange=()=>{shifts={};slidersUI();newScenario()};
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$('modehelp').textContent=HELP[mode];document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(M)update()});
 $('addbtn').onclick=()=>{const v=$('addvar').value;if(v&&!shown.includes(v)){shown.push(v);focusVar=v;slidersUI();update()}};
 $('reset').onclick=()=>{shifts={};slidersUI();update()};
-document.querySelectorAll('.try').forEach(b=>b.onclick=()=>{if(!M)return;shifts=JSON.parse(b.dataset.p);for(const v in shifts)if(!shown.includes(v))shown.push(v);focusVar=Object.keys(shifts)[0];slidersUI();update()});
+document.querySelectorAll('.try').forEach(b=>b.onclick=()=>{if(!M)return;
+  const n0=M.scenarios.findIndex(s=>s.cls===0);if(+$('scen').value!==n0){$('scen').value=n0;newScenario()}
+  mode=b.dataset.m||'step';$('modehelp').textContent=HELP[mode];document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===mode));
+  shifts=JSON.parse(b.dataset.p);for(const v in shifts)if(!shown.includes(v))shown.push(v);focusVar=Object.keys(shifts)[0];slidersUI();update()});
 </script>
 </body>
 </html>
