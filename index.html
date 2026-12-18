@@ -62,8 +62,8 @@ footer{border-top:1px solid #1d4a43;margin-top:34px;padding:22px 0 30px;color:#9
 <p class="sub">Early Fault Diagnosis in a Chemical Plant</p>
 <p class="lead">A machine-learning system that watches all 52 sensors of a chemical plant and names the fault, even when the control loops keep the main temperatures inside their alarm limits.</p>
 <div class="stats">
-<div class="stat"><b>0.973</b><span>macro-F1, MLP</span></div>
-<div class="stat"><b>0.972</b><span>macro-F1, XGBoost</span></div>
+<div class="stat"><b>0.974</b><span>macro-F1, MLP</span></div>
+<div class="stat"><b>0.974</b><span>macro-F1, XGBoost</span></div>
 <div class="stat"><b>0.685</b><span>macro-F1, fixed alarms</span></div>
 </div>
 <p class="team"><b>Group G2</b> · Supervised by Prof. Farouk S. Mjalli &amp; Dr. Aliriza Kazimi</p>
@@ -128,7 +128,7 @@ footer{border-top:1px solid #1d4a43;margin-top:34px;padding:22px 0 30px;color:#9
 </div>
 
 <div class="how">
-<div><b>1 · Read every sensor</b>52 signals, summarised per hour into 372 features.</div>
+<div><b>1 · Read every sensor</b>52 signals, summarised per hour into 396 features.</div>
 <div><b>2 · Learn the fault signatures</b>XGBoost and a neural network, trained on 1,440 runs.</div>
 <div><b>3 · Name the fault early</b>First correct diagnosis after 1.5 h on average, vs 2.8 h for alarms.</div>
 </div>
